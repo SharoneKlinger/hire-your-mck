@@ -16,12 +16,12 @@ and hands you two files: the deck, and a separate Excel workbook that tracks eve
 **Claude Code**
 
 ```bash
-claude plugin install hire-your-mck --marketplace brianlee0113/hire-your-mck
+claude plugin install hire-your-mck --marketplace SharoneKlinger/hire-your-mck
 ```
 
-Or just ask Claude Code: *"Install github.com/brianlee0113/hire-your-mck"*. Restart Claude Code afterwards so it picks up the skill.
+Or just ask Claude Code: *"Install github.com/SharoneKlinger/hire-your-mck"*. Restart Claude Code afterwards so it picks up the skill.
 
-**Claude.ai**: download [`hire-your-mck.zip`](https://github.com/brianlee0113/hire-your-mck/releases/latest/download/hire-your-mck.zip), then **Customize → Skills → Upload a skill**.
+**Claude.ai**: download [`hire-your-mck.zip`](https://github.com/SharoneKlinger/hire-your-mck/releases/latest/download/hire-your-mck.zip), then **Customize → Skills → Upload a skill**.
 
 Then brief it. In Claude Code, start with `/hire-your-mck`:
 
@@ -199,8 +199,8 @@ only fit by shrinking body text below 12 pt, so nothing spills off the slide and
 
 ## Install details
 
-- **Claude Code, inside a session:** `/plugin marketplace add brianlee0113/hire-your-mck`, then `/plugin install hire-your-mck@hire-your-mck`.
-- **Other agents** (Cursor, Codex and others that read Agent Skills): `npx skills add brianlee0113/hire-your-mck`. Built and tested on Claude.
+- **Claude Code, inside a session:** `/plugin marketplace add SharoneKlinger/hire-your-mck`, then `/plugin install hire-your-mck@hire-your-mck`.
+- **Other agents** (Cursor, Codex and others that read Agent Skills): `npx skills add SharoneKlinger/hire-your-mck`. Built and tested on Claude.
 - **Claude.ai:** code execution must be on (**Settings → Capabilities**); the skill runs Python to build the files.
 - **What happens after the brief:** it asks a few multiple-choice questions, shows you the storyline for approval, then returns `<name>.pptx` and `<name>-sources.xlsx`.
 - **Dependencies:** `python-pptx`, `openpyxl`, `jsonschema` and `pillow`, installed on first run if missing.
@@ -209,7 +209,7 @@ only fit by shrinking body text below 12 pt, so nothing spills off the slide and
 <summary>Build from source</summary>
 
 ```bash
-git clone https://github.com/brianlee0113/hire-your-mck.git
+git clone https://github.com/SharoneKlinger/hire-your-mck.git
 cd hire-your-mck
 python tools/build_skill.py          # -> plugin/skills/hire-your-mck/ and dist/hire-your-mck.zip
 python tools/build_skill.py --check  # fails if the committed plugin copy is out of date

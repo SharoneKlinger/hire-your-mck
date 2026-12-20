@@ -198,7 +198,7 @@ def scene_end():
         d.rounded_rectangle((x, 350, x + 400, 440), 14, fill="#13304D")
         d.text((x + 24, 372), name, font=SANS_B(22), fill="white")
         d.text((x + 24, 406), kind, font=SANS(18), fill="#9FB3CC")
-    cmd = "claude plugin install hire-your-mck --marketplace brianlee0113/hire-your-mck"
+    cmd = "claude plugin install hire-your-mck --marketplace SharoneKlinger/hire-your-mck"
     f = ImageFont.truetype("/System/Library/Fonts/Supplemental/Courier New Bold.ttf", 20)
     tw = d.textlength(cmd, font=f) + 48
     d.rounded_rectangle((W // 2 - tw / 2, 510, W // 2 + tw / 2, 566), 10, fill="#06121F")
