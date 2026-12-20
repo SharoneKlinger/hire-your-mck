@@ -16,6 +16,8 @@ W, H = 1280, 720
 FPS = 10
 GREEN, GOLD = "#1E8E5A", "#D99A00"
 STEPS = ["Brief", "Pick", "Approve", "Build", "Source"]
+INSTALL_CMDS = ("claude plugin marketplace add SharoneKlinger/hire-your-mck",
+                "claude plugin install hire-your-mck@hire-your-mck")
 BRIEF = ("Our CEO has to decide whether to launch an AI package for our small-business "
          "accounting customers now. Build the deck from public data.")
 
@@ -198,12 +200,12 @@ def scene_end():
         d.rounded_rectangle((x, 350, x + 400, 440), 14, fill="#13304D")
         d.text((x + 24, 372), name, font=SANS_B(22), fill="white")
         d.text((x + 24, 406), kind, font=SANS(18), fill="#9FB3CC")
-    cmd = "claude plugin install hire-your-mck --marketplace SharoneKlinger/hire-your-mck"
     f = ImageFont.truetype("/System/Library/Fonts/Supplemental/Courier New Bold.ttf", 20)
-    tw = d.textlength(cmd, font=f) + 48
-    d.rounded_rectangle((W // 2 - tw / 2, 510, W // 2 + tw / 2, 566), 10, fill="#06121F")
-    d.text((W // 2, 538), cmd, font=f, fill="#E6EDF5", anchor="mm")
-    d.text((W // 2, 610), "or upload the zip in Claude.ai", font=SANS(20), fill="#9FB3CC", anchor="mm")
+    tw = max(d.textlength(cmd, font=f) for cmd in INSTALL_CMDS) + 48
+    d.rounded_rectangle((W // 2 - tw / 2, 496, W // 2 + tw / 2, 582), 10, fill="#06121F")
+    for i, cmd in enumerate(INSTALL_CMDS):
+        d.text((W // 2 - tw / 2 + 24, 523 + i * 32), cmd, font=f, fill="#E6EDF5", anchor="lm")
+    d.text((W // 2, 622), "or upload the zip in Claude.ai", font=SANS(20), fill="#9FB3CC", anchor="mm")
     add(c, 3.2)
 
 
