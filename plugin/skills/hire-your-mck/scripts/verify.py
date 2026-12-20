@@ -11,15 +11,44 @@ figures (tables and PDFs often extract with different spacing). Results:
 --write stores them in each data point's "verified" ({result, at, by: "verify.py"}) and keeps any
 "verifier" or "user" result already there. Exit code 1 if anything is not_found.
 """
-import argparse, datetime, difflib, html, io, json, re, sys, urllib.request
+import argparse, datetime, difflib, html, io, ipaddress, json, re, socket, sys, urllib.parse, urllib.request
 
 UA = "Mozilla/5.0 (compatible; source-verify/1.0)"
+WEB_SCHEMES = ("http", "https")
+MAX_BYTES = 50 * 1024 * 1024  # larger than any report or data file we quote from; stops a page from filling memory
+
+
+def check_public_url(url):
+    """Source urls come from the spec, which is built from web research: only public http(s) pages are opened,
+    never local files or hosts on this machine or its network."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme.lower() not in WEB_SCHEMES or not parts.hostname:
+        raise ValueError(f"not a web address ({parts.scheme or 'no scheme'}): only http and https are opened")
+    try:
+        infos = socket.getaddrinfo(parts.hostname, parts.port or (443 if parts.scheme.lower() == "https" else 80))
+    except socket.gaierror as ex:
+        raise ValueError(f"host not found: {parts.hostname}") from ex
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        ip = getattr(ip, "ipv4_mapped", None) or ip
+        if not ip.is_global:
+            raise ValueError(f"{parts.hostname} is not a public address ({ip})")
+
+
+class _PublicRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_public_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def fetch(url, timeout):
+    check_public_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(), (r.headers.get("Content-Type") or "").lower()
+    with urllib.request.build_opener(_PublicRedirects).open(req, timeout=timeout) as r:
+        body = r.read(MAX_BYTES + 1)
+        if len(body) > MAX_BYTES:
+            raise ValueError(f"page is larger than {MAX_BYTES // (1024 * 1024)} MB")
+        return body, (r.headers.get("Content-Type") or "").lower()
 
 
 def page_text(body, ctype, url):
