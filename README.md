@@ -16,7 +16,8 @@ and hands you two files: the deck, and a separate Excel workbook that tracks eve
 **Claude Code**
 
 ```bash
-claude plugin install hire-your-mck --marketplace SharoneKlinger/hire-your-mck
+claude plugin marketplace add SharoneKlinger/hire-your-mck
+claude plugin install hire-your-mck@hire-your-mck
 ```
 
 Or just ask Claude Code: *"Install github.com/SharoneKlinger/hire-your-mck"*. Restart Claude Code afterwards so it picks up the skill.
