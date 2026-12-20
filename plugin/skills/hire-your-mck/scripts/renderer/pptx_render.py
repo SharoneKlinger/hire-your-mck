@@ -2615,7 +2615,12 @@ EXTENTS = {  # world crops, as the bounding box of these countries
 }
 
 
+GEO_NAMES = ("world", "us_states")
+
+
 def _geo(name):
+    if name not in GEO_NAMES:  # the name becomes a file path
+        raise ValueError(f"unknown map geo '{name}' (one of: {', '.join(GEO_NAMES)})")
     if name not in _GEO:
         import json as _json, os as _os
         with open(_os.path.join(_os.path.dirname(__file__), "geo", f"{name}.json")) as fh:
