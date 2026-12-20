@@ -4,8 +4,8 @@
   "description": "Brief it like a partner. Get the deck in minutes: a consulting-style storyline, an action title on every slide, editable PowerPoint charts, and a source workbook for every number",
   "version": "1.4.0",
   "author": { "name": "Brian Lee" },
-  "homepage": "https://github.com/brianlee0113/hire-your-mck",
-  "repository": "https://github.com/brianlee0113/hire-your-mck",
+  "homepage": "https://github.com/SharoneKlinger/hire-your-mck",
+  "repository": "https://github.com/SharoneKlinger/hire-your-mck",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png"
 }
