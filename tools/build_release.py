@@ -18,7 +18,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NAME = "hire-your-mck"
 PKG = "hire_your_mck"
-VERSION = "1.4.1"
+VERSION = "1.4.2"
 DIST = ROOT / "dist"
 ALLOWED = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 
