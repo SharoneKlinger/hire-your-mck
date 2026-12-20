@@ -38,7 +38,7 @@ requires-python = ">=3.9"
 dependencies = ["python-pptx>=1.0.0,<2", "openpyxl>=3.1,<4", "jsonschema>=4.0,<5", "pillow>=9.0,<14"]
 
 [project.urls]
-Homepage = "https://github.com/brianlee0113/hire-your-mck"
+Homepage = "https://github.com/SharoneKlinger/hire-your-mck"
 
 [project.scripts]
 {NAME} = "{PKG}.cli:main"
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 PKG_README = f"""# {NAME}
 
-The renderer and checker behind the [{NAME}](https://github.com/brianlee0113/hire-your-mck) Claude Skill.
+The renderer and checker behind the [{NAME}](https://github.com/SharoneKlinger/hire-your-mck) Claude Skill.
 
 ```
 uvx {NAME} check spec.json
@@ -128,7 +128,7 @@ The skill renders with the [`{NAME}`](https://pypi.org/project/{NAME}/) Python p
 `pip install {NAME}` (Python 3.9 or later). Nothing else to configure.
 
 Source code, examples and the rules behind the slides:
-[github.com/brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck).
+[github.com/SharoneKlinger/hire-your-mck](https://github.com/SharoneKlinger/hire-your-mck).
 
 MIT licensed. Not affiliated with or endorsed by McKinsey & Company.
 """
