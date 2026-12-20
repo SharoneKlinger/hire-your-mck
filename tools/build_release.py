@@ -35,7 +35,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{{ name = "Brian Lee" }}]
 requires-python = ">=3.9"
-dependencies = ["python-pptx>=1.0.0", "openpyxl>=3.1", "jsonschema>=4.0", "pillow>=9.0"]
+dependencies = ["python-pptx>=1.0.0,<2", "openpyxl>=3.1,<4", "jsonschema>=4.0,<5", "pillow>=9.0,<14"]
 
 [project.urls]
 Homepage = "https://github.com/brianlee0113/hire-your-mck"
