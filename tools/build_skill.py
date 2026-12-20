@@ -56,7 +56,7 @@ def build(OUT=OUT, zip_it=True):
         shutil.copy(f, OUT / "scripts" / "renderer" / "geo" / f.name)
     shutil.copy(ROOT / "templates" / "themes.json", OUT / "scripts" / "templates" / "themes.json")
     (OUT / "scripts" / "render.py").write_text(RENDER_WRAPPER)
-    (OUT / "scripts" / "requirements.txt").write_text("python-pptx>=1.0.0\nopenpyxl>=3.1\njsonschema>=4.0\npillow>=9.0\n")
+    (OUT / "scripts" / "requirements.txt").write_text("python-pptx>=1.0.0,<2\nopenpyxl>=3.1,<4\njsonschema>=4.0,<5\npillow>=9.0,<14\n")
 
     if not zip_it:
         return
