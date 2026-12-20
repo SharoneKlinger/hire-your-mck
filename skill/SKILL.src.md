@@ -22,7 +22,7 @@ python <skill>/scripts/verify.py spec.json --write # re-open every web source, l
 python <skill>/scripts/render.py spec.json --out <output dir> [--theme navy]
 ```
 
-Install if missing: `pip install python-pptx openpyxl jsonschema pillow` (Pillow measures text with the real fonts so nothing overflows; add `pymupdf` so `verify.py` can read PDF sources).
+Install if missing: `pip install -r <skill>/scripts/requirements.txt` (Pillow measures text with the real fonts so nothing overflows; add `pymupdf` so `verify.py` can read PDF sources).
 
 ## Read before you write the spec
 

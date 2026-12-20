@@ -138,7 +138,7 @@ SUBS = [
     ("python <skill>/scripts/check.py spec.json ", f"uvx {NAME} check spec.json  "),
     ("python <skill>/scripts/verify.py spec.json --write", f"uvx --with pymupdf {NAME} verify spec.json --write"),
     ("python <skill>/scripts/render.py spec.json", f"uvx {NAME} render spec.json"),
-    ("Install if missing: `pip install python-pptx openpyxl jsonschema pillow` (Pillow measures text with the real fonts so nothing overflows; add `pymupdf` so `verify.py` can read PDF sources).",
+    ("Install if missing: `pip install -r <skill>/scripts/requirements.txt` (Pillow measures text with the real fonts so nothing overflows; add `pymupdf` so `verify.py` can read PDF sources).",
      f"`uvx` fetches the `{NAME}` package from PyPI on first run (`--with pymupdf` lets `verify` read PDF sources). Without `uv`: `pip install {NAME} pymupdf`, then drop the `uvx`."),
     ("`scripts/templates/themes.json`", "`references/themes.json`"),
     ("`scripts/storyline.schema.json`", "`references/storyline.schema.json`"),
